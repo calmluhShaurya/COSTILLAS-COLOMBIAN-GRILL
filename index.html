@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costillas Colombian Grill | Hasbrouck Heights, NJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAF6F0;
+    --primary: #7A2E1F;
+    --secondary: #D9A441;
+    --accent: #3C2A21;
+    --text: #2A1A12;
+    --text-light: #7A6055;
+    --white: #fff;
+    --card-bg: #fff;
+    --section-alt: #F3EDE4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(60,42,33,0.97);
+    backdrop-filter: blur(8px);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.35); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    border: 2px solid var(--secondary);
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--secondary);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo-text span { display: block; font-size: 10px; font-weight: 400; color: #c9a877; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: #e8d5c0;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--secondary); }
+
+  .btn-order-nav {
+    background: var(--secondary);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-order-nav:hover { background: #e8b24e; transform: translateY(-1px); }
+
+  .hamburger { display: none; background: none; border: none; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--secondary); margin: 5px 0; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, rgba(60,42,33,0.82) 0%, rgba(122,46,31,0.65) 50%, rgba(60,42,33,0.80) 100%),
+      url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1920&q=80') center/cover no-repeat;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 30%, rgba(20,8,4,0.4) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 780px; padding: 0 24px; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--secondary);
+    opacity: 0.6;
+  }
+
+  .hero-title {
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 32px rgba(0,0,0,0.4);
+  }
+  .hero-title em { color: var(--secondary); font-style: normal; }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border: 2px solid var(--primary);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #8f3523; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border: 2px solid rgba(255,255,255,0.6);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--secondary); color: var(--secondary); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.5); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll svg { width: 20px; height: 20px; }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* ── SPECIALTIES STRIP ── */
+  #specialties-strip {
+    background: var(--primary);
+    padding: 28px 48px;
+    display: flex; align-items: center; justify-content: center; gap: 48px;
+    flex-wrap: wrap;
+  }
+  .spec-item {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .spec-item .spec-icon { font-size: 24px; }
+  .spec-divider { width: 1px; height: 32px; background: rgba(255,255,255,0.25); }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 96px 48px; }
+  .section-alt { background: var(--section-alt); }
+
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-light);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .section-divider {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin: 16px 0 0;
+  }
+  .section-divider span { width: 48px; height: 2px; background: var(--secondary); display: block; }
+  .section-divider i { color: var(--secondary); font-size: 14px; }
+
+  /* ── FEATURED SPECIALTIES CARDS ── */
+  .specialty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .specialty-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 40px 28px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(60,42,33,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+    border-bottom: 3px solid transparent;
+    cursor: default;
+  }
+  .specialty-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(60,42,33,0.16);
+    border-bottom-color: var(--secondary);
+  }
+  .specialty-card .card-emoji { font-size: 48px; margin-bottom: 16px; display: block; }
+  .specialty-card h3 { font-size: 22px; color: var(--accent); margin-bottom: 10px; }
+  .specialty-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+
+  /* ── ABOUT ── */
+  #about .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-image-wrap img {
+    width: 100%; border-radius: 12px;
+    object-fit: cover; height: 480px;
+    display: block;
+    box-shadow: 0 20px 60px rgba(60,42,33,0.2);
+  }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    box-shadow: 0 8px 32px rgba(122,46,31,0.4);
+  }
+  .about-badge .badge-num { font-size: 36px; font-weight: 900; color: var(--secondary); display: block; line-height: 1; }
+  .about-badge .badge-label { font-size: 12px; letter-spacing: 0.08em; margin-top: 4px; }
+
+  .about-text .section-header { text-align: left; margin-bottom: 28px; }
+  .about-text .section-divider { justify-content: flex-start; }
+
+  .about-text p { font-size: 15px; color: var(--text-light); line-height: 1.8; margin-bottom: 16px; }
+
+  .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .about-feature {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 14px; color: var(--text);
+  }
+  .about-feature .feat-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: rgba(217,164,65,0.15);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .about-feature strong { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
+
+  /* ── WHY GUESTS LOVE US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .why-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(60,42,33,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .why-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(60,42,33,0.13); }
+  .why-card .why-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #a04030);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 24px rgba(122,46,31,0.25);
+  }
+  .why-card h3 { font-size: 18px; color: var(--accent); margin-bottom: 10px; }
+  .why-card p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* ── SIGNATURE DISHES ── */
+  .dishes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .dish-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(60,42,33,0.08);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .dish-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(60,42,33,0.16); }
+  .dish-card img {
+    width: 100%; height: 200px; object-fit: cover; display: block;
+    transition: transform 0.4s;
+  }
+  .dish-card:hover img { transform: scale(1.04); }
+  .dish-card-body { padding: 22px 24px; }
+  .dish-card-body h3 { font-size: 20px; color: var(--accent); margin-bottom: 8px; }
+  .dish-card-body p { font-size: 13px; color: var(--text-light); line-height: 1.6; margin-bottom: 12px; }
+  .dish-tag {
+    display: inline-block;
+    background: rgba(217,164,65,0.15);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    overflow: hidden; border-radius: 10px;
+    position: relative; cursor: pointer;
+  }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item img {
+    width: 100%; height: 220px; object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+  }
+  .gallery-item.tall img { height: 100%; min-height: 452px; }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(60,42,33,0);
+    transition: background 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(60,42,33,0.35); }
+  .gallery-overlay span {
+    color: var(--white); font-size: 13px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay span { opacity: 1; transform: translateY(0); }
+
+  /* ── REVIEWS ── */
+  .reviews-inner { max-width: 1100px; margin: 0 auto; }
+  .rating-badge-wrap { display: flex; justify-content: center; margin-bottom: 52px; }
+  .rating-badge {
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 20px 36px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(122,46,31,0.3);
+  }
+  .rating-badge .big-num { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 900; color: var(--secondary); line-height: 1; }
+  .rating-badge .stars { color: var(--secondary); font-size: 22px; letter-spacing: 2px; margin: 4px 0; }
+  .rating-badge .rev-count { font-size: 13px; color: rgba(255,255,255,0.7); letter-spacing: 0.05em; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .review-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 4px 20px rgba(60,42,33,0.07);
+    position: relative;
+    transition: transform 0.25s;
+  }
+  .review-card:hover { transform: translateY(-4px); }
+  .review-card::before {
+    content: '"';
+    position: absolute; top: 16px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: rgba(217,164,65,0.15);
+    line-height: 1;
+  }
+  .review-stars { color: var(--secondary); font-size: 18px; letter-spacing: 2px; margin-bottom: 14px; }
+  .review-card p { font-size: 15px; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 700; font-size: 15px;
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-weight: 600; font-size: 14px; color: var(--accent); }
+  .reviewer-source { font-size: 11px; color: var(--text-light); }
+
+  /* ── CATERING ── */
+  #catering {
+    background: linear-gradient(135deg, var(--accent) 0%, #2a1a10 100%);
+    text-align: center;
+    padding: 96px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  #catering::before {
+    content: '🔥';
+    position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+    font-size: 120px; opacity: 0.05;
+  }
+  #catering .section-eyebrow { color: var(--secondary); }
+  #catering .section-title { color: var(--white); }
+  #catering .section-sub { color: rgba(255,255,255,0.65); }
+
+  .catering-options {
+    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    margin: 40px 0;
+  }
+  .catering-option {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 28px 32px;
+    min-width: 200px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .catering-option:hover { background: rgba(255,255,255,0.12); border-color: var(--secondary); }
+  .catering-option .co-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .catering-option h4 { color: var(--white); font-size: 17px; margin-bottom: 8px; }
+  .catering-option p { color: rgba(255,255,255,0.55); font-size: 13px; line-height: 1.5; }
+
+  .btn-gold {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+  .btn-gold:hover { background: #e8b24e; transform: translateY(-2px); }
+
+  /* ── CONTACT ── */
+  #contact .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .contact-info-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 40px rgba(60,42,33,0.1);
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px;
+  }
+  .contact-item:last-child { margin-bottom: 0; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(122,46,31,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-item h4 { font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-item p, .contact-item a { font-size: 15px; color: var(--text); text-decoration: none; line-height: 1.6; }
+  .contact-item a:hover { color: var(--primary); }
+
+  .hours-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+  .hours-grid dt { font-weight: 600; font-size: 14px; }
+  .hours-grid dd { font-size: 14px; color: var(--text-light); }
+
+  .map-embed {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(60,42,33,0.12);
+    height: 420px;
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--accent);
+    color: rgba(255,255,255,0.7);
+    padding: 60px 48px 28px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+  .footer-brand .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .footer-brand p { font-size: 13px; line-height: 1.7; max-width: 220px; }
+  .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); text-decoration: none; font-size: 16px;
+    transition: background 0.2s;
+  }
+  .social-btn:hover { background: var(--secondary); color: var(--accent); }
+
+  .footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--secondary); }
+  .footer-col p { font-size: 13px; line-height: 1.8; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 12px; }
+  .footer-bottom a { color: var(--secondary); text-decoration: none; }
+
+  /* ── FLOATING ORDER BUTTON ── */
+  .float-order {
+    position: fixed; bottom: 28px; right: 28px; z-index: 900;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(122,46,31,0.45);
+    letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-shadow 2.5s infinite;
+  }
+  .float-order:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 48px rgba(122,46,31,0.55); }
+  @keyframes pulse-shadow { 0%, 100% { box-shadow: 0 8px 32px rgba(122,46,31,0.45); } 50% { box-shadow: 0 8px 48px rgba(122,46,31,0.7); } }
+
+  /* ── FADE UP ANIMATION ── */
+  .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+  .fade-up:nth-child(5) { transition-delay: 0.4s; }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 72px; left: 0; right: 0;
+    background: rgba(60,42,33,0.98);
+    z-index: 999;
+    padding: 24px;
+    flex-direction: column; gap: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: #e8d5c0; text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .mobile-menu .btn-order-nav { text-align: center; padding: 14px; font-size: 15px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    #about .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-badge { right: 0; }
+    #contact .contact-inner { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item.tall { grid-row: span 1; }
+    .gallery-item.tall img { min-height: 220px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 72px 24px; }
+    #specialties-strip { gap: 24px; padding: 24px; }
+    .spec-divider { display: none; }
+  }
+  @media (max-width: 560px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-badge { position: static; margin-top: 16px; display: inline-block; }
+    .catering-options { flex-direction: column; align-items: center; }
+    .catering-option { width: 100%; max-width: 320px; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .float-order { bottom: 16px; right: 16px; padding: 12px 20px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🔥</div>
+    <div class="nav-logo-text">
+      Costillas
+      <span>Colombian Grill</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+12012723572" class="btn-order-nav nav-only">Order Online</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMobile()">Home</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:+12012723572" class="btn-order-nav">Order Online</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Hasbrouck Heights, NJ</div>
+    <h1 class="hero-title">Authentic<br><em>Colombian Grill</em></h1>
+    <p class="hero-subtitle">Traditional Colombian recipes, grilled specialties, and warm hospitality in the heart of Hasbrouck Heights.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">View Menu</a>
+      <a href="tel:+12012723572" class="btn-outline">Order Online</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Scroll
+  </div>
+</section>
+
+<!-- SPECIALTIES STRIP -->
+<div id="specialties-strip">
+  <div class="spec-item"><span class="spec-icon">🥩</span> Costillas BBQ</div>
+  <div class="spec-divider"></div>
+  <div class="spec-item"><span class="spec-icon">🍛</span> Bandeja Paisa</div>
+  <div class="spec-divider"></div>
+  <div class="spec-item"><span class="spec-icon">🥓</span> Chicharrón</div>
+  <div class="spec-divider"></div>
+  <div class="spec-item"><span class="spec-icon">🥩</span> Skirt Steak</div>
+</div>
+
+<!-- FEATURED SPECIALTIES -->
+<section id="featured">
+  <div class="section-header">
+    <span class="section-eyebrow">Our Signature</span>
+    <h2 class="section-title">Featured Specialties</h2>
+    <div class="section-divider"><span></span><i>🔥</i><span></span></div>
+    <p class="section-sub">Handcrafted from traditional recipes passed down through generations.</p>
+  </div>
+  <div class="specialty-grid">
+    <div class="specialty-card fade-up">
+      <span class="card-emoji">🥩</span>
+      <h3>Costillas</h3>
+      <p>Slow-cooked BBQ ribs basted in our house Colombian marinade — tender, smoky, unforgettable.</p>
+    </div>
+    <div class="specialty-card fade-up">
+      <span class="card-emoji">🥩</span>
+      <h3>Skirt Steak</h3>
+      <p>Prime cut grilled over open flame, seasoned simply to let the meat's natural richness shine.</p>
+    </div>
+    <div class="specialty-card fade-up">
+      <span class="card-emoji">🍛</span>
+      <h3>Bandeja Paisa</h3>
+      <p>Colombia's beloved platter — beans, rice, chicharrón, egg, avocado, and more in one glorious meal.</p>
+    </div>
+    <div class="specialty-card fade-up">
+      <span class="card-emoji">🥓</span>
+      <h3>Chicharrón</h3>
+      <p>Crispy golden pork belly with a perfectly crunchy skin and meltingly tender interior.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-alt">
+  <div class="about-inner">
+    <div class="about-image-wrap fade-up">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Inside Costillas Colombian Grill" loading="lazy">
+      <div class="about-badge">
+        <span class="badge-num">★ 4.6</span>
+        <div class="badge-label">130+ Happy Diners</div>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <div class="section-header">
+        <span class="section-eyebrow">Our Story</span>
+        <h2 class="section-title">Cooked With Love,<br>Rooted in Tradition</h2>
+        <div class="section-divider"><span></span><i>🔥</i><span></span></div>
+      </div>
+      <p>At Costillas Colombian Grill, every dish tells a story. We bring the soul of Colombian home cooking to Hasbrouck Heights — from the smoky perfection of our grilled ribs to the hearty comfort of a classic Bandeja Paisa.</p>
+      <p>We source the freshest ingredients daily and prepare everything from scratch using recipes that honor our Colombian roots. It's not just food — it's a family gathering on a plate.</p>
+      <p>Whether you're joining us for a weeknight dinner or a weekend feast with the whole crew, you'll always feel right at home.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feat-icon">🌿</div>
+          <div><strong>Fresh Ingredients</strong>Sourced daily, prepared from scratch</div>
+        </div>
+        <div class="about-feature">
+          <div class="feat-icon">👨‍🍳</div>
+          <div><strong>Authentic Recipes</strong>Traditional Colombian methods</div>
+        </div>
+        <div class="about-feature">
+          <div class="feat-icon">👨‍👩‍👧</div>
+          <div><strong>Family Atmosphere</strong>Warm, welcoming, and relaxed</div>
+        </div>
+        <div class="about-feature">
+          <div class="feat-icon">🔥</div>
+          <div><strong>Wood-Fire Grill</strong>Slow-cooked to perfection</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY GUESTS LOVE US -->
+<section id="why">
+  <div class="section-header">
+    <span class="section-eyebrow">Why We're Different</span>
+    <h2 class="section-title">Why Guests Love Us</h2>
+    <div class="section-divider"><span></span><i>🔥</i><span></span></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <div class="why-icon">🔥</div>
+      <h3>Authentic Colombian Cuisine</h3>
+      <p>Recipes rooted in Colombia's rich culinary heritage — nothing fusion, nothing compromised.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🥩</div>
+      <h3>Premium Grilled Meats</h3>
+      <p>Hand-cut, marinated, and kissed by open flame for that unmistakable char and depth of flavor.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">👨‍👩‍👧</div>
+      <h3>Family Friendly</h3>
+      <p>Generous portions and a welcoming space make every visit feel like Sunday dinner at abuela's.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">⭐</div>
+      <h3>Highly Rated</h3>
+      <p>4.6 stars and 130+ glowing reviews from guests who keep coming back for more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISHES / MENU -->
+<section id="menu" class="section-alt">
+  <div class="section-header">
+    <span class="section-eyebrow">Our Menu</span>
+    <h2 class="section-title">Signature Dishes</h2>
+    <div class="section-divider"><span></span><i>🔥</i><span></span></div>
+    <p class="section-sub">Every plate is prepared with care and cooked to order.</p>
+  </div>
+  <div class="dishes-grid">
+    <div class="dish-card fade-up">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Costillas BBQ" loading="lazy">
+      <div class="dish-card-body">
+        <h3>Costillas BBQ</h3>
+        <p>Tender slow-roasted pork ribs in our Colombian house marinade, served with rice and beans.</p>
+        <span class="dish-tag">House Specialty</span>
+      </div>
+    </div>
+    <div class="dish-card fade-up">
+      <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80" alt="Bandeja Paisa" loading="lazy">
+      <div class="dish-card-body">
+        <h3>Bandeja Paisa</h3>
+        <p>Colombia's iconic platter with beans, rice, chicharrón, fried egg, avocado, and sweet plantain.</p>
+        <span class="dish-tag">Most Popular</span>
+      </div>
+    </div>
+    <div class="dish-card fade-up">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Arroz Chaufa" loading="lazy">
+      <div class="dish-card-body">
+        <h3>Arroz Chaufa</h3>
+        <p>Colombian-style fried rice wok-tossed with your choice of grilled protein and fresh aromatics.</p>
+        <span class="dish-tag">Fan Favorite</span>
+      </div>
+    </div>
+    <div class="dish-card fade-up">
+      <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Churrasco" loading="lazy">
+      <div class="dish-card-body">
+        <h3>Churrasco</h3>
+        <p>Butterflied skirt steak grilled over open flame, served with chimichurri and seasoned sides.</p>
+        <span class="dish-tag">Grill Master Pick</span>
+      </div>
+    </div>
+    <div class="dish-card fade-up">
+      <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600&q=80" alt="Pork Belly" loading="lazy">
+      <div class="dish-card-body">
+        <h3>Pork Belly</h3>
+        <p>Slow-roasted pork belly with crackling skin and melt-in-your-mouth interior, Colombian-style.</p>
+        <span class="dish-tag">Weekend Special</span>
+      </div>
+    </div>
+    <div class="dish-card fade-up">
+      <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=600&q=80" alt="Grilled Chicken" loading="lazy">
+      <div class="dish-card-body">
+        <h3>Grilled Chicken</h3>
+        <p>Whole chicken marinated in Colombian spices and herbs, charcoal-grilled to golden perfection.</p>
+        <span class="dish-tag">Family Style</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <span class="section-eyebrow">The Experience</span>
+    <h2 class="section-title">A Feast for the Eyes</h2>
+    <div class="section-divider"><span></span><i>🔥</i><span></span></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item tall">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80" alt="Grilled Meats" loading="lazy">
+      <div class="gallery-overlay"><span>Grilled Meats</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Restaurant Interior" loading="lazy">
+      <div class="gallery-overlay"><span>Our Space</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80" alt="Family Platters" loading="lazy">
+      <div class="gallery-overlay"><span>Family Platters</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Desserts" loading="lazy">
+      <div class="gallery-overlay"><span>Desserts</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80" alt="Drinks" loading="lazy">
+      <div class="gallery-overlay"><span>Drinks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section-alt">
+  <div class="reviews-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Guest Reviews</span>
+      <h2 class="section-title">What Our Guests Say</h2>
+      <div class="section-divider"><span></span><i>⭐</i><span></span></div>
+    </div>
+    <div class="rating-badge-wrap">
+      <div class="rating-badge">
+        <div class="big-num">4.6</div>
+        <div class="stars">★★★★★</div>
+        <div class="rev-count">130+ Reviews on Google</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p>Excellent Colombian food with generous portions. Every dish came out exactly as described — full of bold, authentic flavor. We'll definitely be back!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">M</div>
+          <div>
+            <div class="reviewer-name">Maria G.</div>
+            <div class="reviewer-source">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p>The grilled meats are absolutely delicious and full of flavor. The Costillas were fall-off-the-bone tender. Best Colombian BBQ in all of New Jersey.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">J</div>
+          <div>
+            <div class="reviewer-name">James R.</div>
+            <div class="reviewer-source">Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-up">
+        <div class="review-stars">★★★★★</div>
+        <p>Friendly service and authentic home-style cooking. The Bandeja Paisa was a meal and a half — everything tasted freshly made and the atmosphere was so warm.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">L</div>
+          <div>
+            <div class="reviewer-name">Laura T.</div>
+            <div class="reviewer-source">Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATERING -->
+<section id="catering">
+  <span class="section-eyebrow">Feed the Crew</span>
+  <h2 class="section-title">Feeding the Whole Family?</h2>
+  <p class="section-sub" style="color:rgba(255,255,255,0.65);max-width:480px;margin:16px auto 0">We've got you covered — from intimate family dinners to large group gatherings and full-service catering.</p>
+  <div class="catering-options">
+    <div class="catering-option">
+      <span class="co-icon">🍽️</span>
+      <h4>Family Platters</h4>
+      <p>Generous shareable platters perfect for 4–8 people. Mix and match your favorites.</p>
+    </div>
+    <div class="catering-option">
+      <span class="co-icon">🎉</span>
+      <h4>Catering</h4>
+      <p>Events, parties, and celebrations with full Colombian BBQ setup. Let us handle the feast.</p>
+    </div>
+    <div class="catering-option">
+      <span class="co-icon">👥</span>
+      <h4>Group Meals</h4>
+      <p>Pre-arranged group dining with custom menus for 10+ guests. Reserve your table today.</p>
+    </div>
+  </div>
+  <a href="tel:+12012723572" class="btn-gold">📞 Call to Order</a>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-eyebrow">Find Us</span>
+    <h2 class="section-title">Visit Costillas</h2>
+    <div class="section-divider"><span></span><i>📍</i><span></span></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info-card fade-up">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>208 Boulevard<br>Hasbrouck Heights, NJ 07604</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:+12012723572">(201) 272-3572</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕒</div>
+        <div>
+          <h4>Hours</h4>
+          <dl class="hours-grid">
+            <dt>Mon – Sun</dt><dd>11:00 AM – 9:00 PM</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <h4>Follow Us</h4>
+          <p>Find us on Google Maps and leave us a review!</p>
+        </div>
+      </div>
+    </div>
+    <div class="map-embed fade-up">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9!2d-74.0759!3d40.8607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s208+Boulevard%2C+Hasbrouck+Heights%2C+NJ+07604!5e0!3m2!1sen!2sus!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Costillas Colombian Grill location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">🔥 Costillas Colombian Grill</span>
+      <p>Traditional Colombian recipes, premium grilled meats, and warm hospitality in Hasbrouck Heights, NJ.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        <a href="#" class="social-btn" aria-label="Instagram">in</a>
+        <a href="#" class="social-btn" aria-label="Yelp">Y</a>
+        <a href="#" class="social-btn" aria-label="Google">G</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>208 Boulevard<br>Hasbrouck Heights, NJ 07604</p>
+      <br>
+      <p><a href="tel:+12012723572" style="color:rgba(255,255,255,0.6)">(201) 272-3572</a></p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Monday – Sunday<br>11:00 AM – 9:00 PM</p>
+      <br>
+      <p style="color:rgba(217,164,65,0.8);font-size:12px;">Open 7 days a week</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Costillas Colombian Grill. All rights reserved.</p>
+    <p>Website Concept by <a href="#">Vertex Web Solutions</a></p>
+  </div>
+</footer>
+
+<!-- FLOATING ORDER BUTTON -->
+<a href="tel:+12012723572" class="float-order" id="floatOrder">
+  🛒 Order Online
+</a>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // Fade up on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Float button hide in hero
+  const floatOrder = document.getElementById('floatOrder');
+  const hero = document.getElementById('hero');
+  const heroObserver = new IntersectionObserver(entries => {
+    floatOrder.style.opacity = entries[0].isIntersecting ? '0' : '1';
+    floatOrder.style.pointerEvents = entries[0].isIntersecting ? 'none' : 'auto';
+  }, { threshold: 0.1 });
+  heroObserver.observe(hero);
+  floatOrder.style.transition = 'opacity 0.4s';
+</script>
+</body>
+</html>
